@@ -38,7 +38,7 @@ Small tools for daily life —— 生活工具箱 · LifeTools
 | 前端面试宝典 | [frontend-interview-guide.html](frontend-interview-guide.html) | 前端面试笔记复习，提供解题模式与答案对比；主题与风格默认跟随首页，可在悬浮挂件里独立设置（侧栏按钮可快速切换明暗） |
 | iPhone 17 Pro Max 摄影与录像实战工坊 | [iphone17-pro-camera-master.html](iphone17-pro-camera-master.html) | 焦段透视、180° 快门、ProRAW 与 Apple Log 2 原理拆解，十大场景参数卡，构图与姿态引导 |
 | 羽毛球费用 AA 计算器 | [badminton-cost-calculator.html](badminton-cost-calculator.html) | 两种模式：**⚡ 极速平摊**（总费用 + 人数，快捷人数芯片，输入即时出结果）与 **📋 精细分账**（每人各自垫付不同金额，自动算出最少转账路径，可指定组织者统一收款）；金额精确到分，一键复制微信 / 群聊账单文案；4 风格 × 深浅色，手机端可用。算法说明见 [羽毛球平摊算法](#-羽毛球平摊算法) |
-| 提肛运动计时器 | [anal-lifting-trainer.html](anal-lifting-trainer.html) | 训练倒计时与计数，可自定义组数、时长与强度 |
+| 提肛运动计时器 | [anal-lifting-trainer.html](anal-lifting-trainer.html) | 训练倒计时与计数，可自定义组数、时长与组间休息，支持耳机盲练声音模式（轻提示音 / 中文语音播报）与防息屏 |
 
 ### 🚧 即将上线
 

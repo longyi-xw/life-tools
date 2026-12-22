@@ -19,6 +19,7 @@
         :root {
             --bg-a: #0f2027; --bg-b: #203a43; --bg-c: #2c5364;
             --fg: #fff;
+            --fg-muted: #d0e0e8;
             --gold: #FFD700;      /* 金:文字 */
             --gold-soft: #FFEC8B;
             --gold-fill: #FFD700; /* 金:填充(进度条 / 滑块 / 完成圆圈) */
@@ -65,6 +66,7 @@
         html[data-theme="light"] {
             --bg-a: #e9f1f5; --bg-b: #dce8ee; --bg-c: #cfdfe8;
             --fg: #14303c;
+            --fg-muted: #2a4a58;
             --gold: #7a5800;
             --gold-soft: #5e4309;
             --gold-fill: #b88a00;
@@ -220,6 +222,12 @@
             border: 2px solid color-mix(in srgb, var(--good-t) var(--phase-bd-a), transparent);
             color: var(--good-t);
         }
+
+        .phase-rest {
+            background: color-mix(in srgb, var(--gold) var(--phase-a), transparent);
+            border: 2px solid color-mix(in srgb, var(--gold) var(--phase-bd-a), transparent);
+            color: var(--gold);
+        }
         
         .action-animation {
             width: 140px;
@@ -248,6 +256,16 @@
         .relax-animation {
             background: color-mix(in srgb, var(--good-fill) 80%, transparent);
             animation: relax 4s infinite ease-in-out;
+        }
+
+        .rest-animation {
+            background: color-mix(in srgb, var(--gold-fill) 75%, transparent);
+            animation: restPulse 3s infinite ease-in-out;
+        }
+
+        @keyframes restPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.78; }
+            50% { transform: scale(1.06); opacity: 1; }
         }
         
         @keyframes tighten {
@@ -325,10 +343,218 @@
         .btn:focus-visible,
         .group-btn:focus-visible,
         .preset-btn:focus-visible,
+        .audio-mode-btn:focus-visible,
+        .audio-test-btn:focus-visible,
+        .quick-mute-btn:focus-visible,
         .slider:focus-visible,
         input[type="checkbox"]:focus-visible {
             outline: 2px solid var(--focus);
             outline-offset: 3px;
+        }
+
+        .timer-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .audio-status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--inset);
+            border: 1px solid var(--soft-bd);
+            color: var(--fg);
+            font-size: 0.88rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .quick-mute-btn {
+            min-height: 40px;
+            min-width: 44px;
+            padding: 8px 14px;
+            border-radius: var(--r-sm);
+            background: var(--soft);
+            border: 1px solid var(--ctl-bd);
+            color: var(--fg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .quick-mute-btn.is-muted {
+            background: var(--preset-on);
+            border-color: var(--gold);
+            box-shadow: inset 0 0 0 1px var(--gold);
+        }
+
+        .quick-mute-btn:hover,
+        .audio-test-btn:hover {
+            background: var(--soft-hover);
+        }
+
+        .audio-panel {
+            background: var(--panel);
+            border-radius: var(--r-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .audio-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .audio-test-btn {
+            min-height: 40px;
+            padding: 8px 16px;
+            border-radius: var(--r-sm);
+            background: var(--soft);
+            border: 1px solid var(--ctl-bd);
+            color: var(--fg);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .audio-mode-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .audio-mode-btn {
+            min-height: 44px;
+            padding: 10px 8px;
+            border-radius: var(--r-sm);
+            background: var(--soft);
+            border: 1px solid var(--ctl-bd);
+            color: var(--fg);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .audio-mode-btn.active {
+            background: var(--preset-on);
+            border-color: var(--gold);
+            box-shadow: inset 0 0 0 1px var(--gold);
+            color: var(--fg);
+        }
+
+        .audio-mode-btn:hover:not(.active) {
+            background: var(--soft-hover);
+        }
+
+        .audio-controls-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: center;
+            background: var(--inset);
+            padding: 12px 14px;
+            border-radius: var(--r-sm);
+        }
+
+        .audio-volume-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .audio-volume-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.92rem;
+            color: var(--fg);
+        }
+
+        .audio-volume-pct {
+            font-weight: 700;
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .audio-check-label {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--fg);
+            font-size: 0.95rem;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .audio-check-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold-fill);
+            cursor: pointer;
+        }
+
+        .audio-hint {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--fg-muted);
+        }
+
+        .slider-caption {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--fg-muted);
+            margin-bottom: 4px;
+        }
+
+        .rest-config {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--soft-bd);
+        }
+
+        .rest-config-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            color: var(--fg);
+            margin-bottom: 6px;
+        }
+
+        .rest-config-val {
+            font-weight: 700;
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
         }
 
         .settings-panel {
@@ -592,6 +818,7 @@
             --bg-b: color-mix(in srgb, var(--lt-bg, #203a43) 45%, var(--lt-surface-2, #203a43));
             --bg-c: var(--lt-surface-2, #2c5364);
             --fg: var(--lt-text, #fff);
+            --fg-muted: var(--lt-text-muted, #d0e0e8);
             --gold: var(--lt-accent-strong, #FFD700);
             --gold-soft: color-mix(in srgb, var(--lt-accent-strong, #FFEC8B) 75%, var(--lt-text, #FFEC8B));
             --gold-fill: var(--lt-accent, #FFD700);
@@ -655,6 +882,35 @@
             .phase-timer {
                 font-size: 2rem;
             }
+
+            .audio-controls-row {
+                grid-template-columns: 1fr;
+            }
+
+            .audio-mode-btn {
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 4px;
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 14px;
+            }
+
+            .timer-container,
+            .audio-panel,
+            .settings-panel,
+            .stats,
+            .instructions {
+                padding: 16px;
+            }
         }
     </style>
 </head>
@@ -668,6 +924,17 @@
         
         <div class="main-content">
             <div class="timer-container">
+                <div class="timer-topbar">
+                    <div class="audio-status-chip" id="audio-status-chip">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span id="audio-status-label">轻提示音</span>
+                    </div>
+                    <button type="button" class="quick-mute-btn" id="quick-mute-btn" aria-pressed="false">
+                        <i class="fas fa-volume-up" aria-hidden="true"></i>
+                        <span>静音</span>
+                    </button>
+                </div>
+
                 <div class="group-display" id="group-display">0/10</div>
                 <div class="group-label">当前组数 / 总组数</div>
                 
@@ -695,6 +962,43 @@
                     </button>
                 </div>
             </div>
+
+            <div class="audio-panel">
+                <div class="audio-panel-header">
+                    <h3 class="settings-title" style="margin-bottom: 0;"><i class="fas fa-headphones" aria-hidden="true"></i> 耳机盲练声音</h3>
+                    <button type="button" class="audio-test-btn" id="audio-test-btn">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> 试听
+                    </button>
+                </div>
+                <div class="audio-mode-group" role="radiogroup" aria-label="声音模式">
+                    <button type="button" class="audio-mode-btn" data-audio-mode="mute" role="radio" aria-checked="false">
+                        <i class="fas fa-volume-mute" aria-hidden="true"></i>
+                        <span>静音</span>
+                    </button>
+                    <button type="button" class="audio-mode-btn active" data-audio-mode="tone" role="radio" aria-checked="true">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span>轻提示音</span>
+                    </button>
+                    <button type="button" class="audio-mode-btn" data-audio-mode="voice" role="radio" aria-checked="false">
+                        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                        <span>语音播报</span>
+                    </button>
+                </div>
+                <div class="audio-controls-row">
+                    <div class="audio-volume-box">
+                        <div class="audio-volume-head">
+                            <label for="audio-volume-slider">提示音量</label>
+                            <span id="audio-volume-value" class="audio-volume-pct">70%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="70" class="slider" id="audio-volume-slider" aria-label="提示音量">
+                    </div>
+                    <label class="audio-check-label" for="countdown-tick-toggle">
+                        <input type="checkbox" id="countdown-tick-toggle" checked>
+                        <span>倒数 3 秒轻嘀</span>
+                    </label>
+                </div>
+                <p class="audio-hint" id="audio-hint-text" role="status" aria-live="polite">戴上耳机即可闭眼跟练 · 缩紧上扬音、放松下行音</p>
+            </div>
             
             <div class="settings-panel">
                 <h3 class="settings-title"><i class="fas fa-cog"></i> 训练参数设置</h3>
@@ -714,10 +1018,19 @@
                             </div>
                         </div>
                         <div class="slider-container">
-                            <input type="range" min="1" max="10" value="3" class="slider" id="tighten-slider">
+                            <div class="slider-caption"><span>缩紧时长</span><span>1-10 秒</span></div>
+                            <input type="range" min="1" max="10" value="3" class="slider" id="tighten-slider" aria-label="缩紧时长">
                         </div>
                         <div class="slider-container">
-                            <input type="range" min="1" max="10" value="2" class="slider" id="relax-slider">
+                            <div class="slider-caption"><span>放松时长</span><span>1-10 秒</span></div>
+                            <input type="range" min="1" max="10" value="2" class="slider" id="relax-slider" aria-label="放松时长">
+                        </div>
+                        <div class="rest-config">
+                            <div class="rest-config-head">
+                                <label for="rest-slider">组间休息</label>
+                                <span id="rest-value" class="rest-config-val">0 秒（跳过）</span>
+                            </div>
+                            <input type="range" min="0" max="15" value="0" class="slider" id="rest-slider" aria-label="组间休息时间">
                         </div>
                     </div>
                     
@@ -742,11 +1055,7 @@
                         </div>
                         
                         <div style="margin-top: 15px;">
-                            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                                <input type="checkbox" id="sound-toggle" checked>
-                                <span>提示音</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 10px;">
+                            <label class="audio-check-label" for="vibration-toggle">
                                 <input type="checkbox" id="vibration-toggle" checked>
                                 <span>震动提示</span>
                             </label>
@@ -786,6 +1095,7 @@
                     <li>红色动画和"缩紧"文字提示时收缩盆底肌，保持设定时间</li>
                     <li>绿色动画和"放松"文字提示时完全放松盆底肌</li>
                     <li>完成所有组数后训练结束，统计会自动更新</li>
+                    <li>支持耳机盲练模式（轻提示音 / 中文语音播报、倒数 3 秒轻嘀）与训练期间自动防息屏</li>
                     <li>建议每天训练2-3次，每次5-30组</li>
                 </ol>
             </div>
@@ -795,10 +1105,6 @@
     <footer>
         <p>提肛训练计时器 © 2025 Shawn</p>
     </footer>
-
-    <audio id="beep-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
-    </audio>
     
     <script>
         // 获取DOM元素
@@ -810,41 +1116,600 @@
         const startBtn = document.getElementById('start-btn');
         const pauseBtn = document.getElementById('pause-btn');
         const resetBtn = document.getElementById('reset-btn');
-        const beepSound = document.getElementById('beep-sound');
-        
+
+        // 耳机盲练声音控件
+        const audioStatusChip = document.getElementById('audio-status-chip');
+        const quickMuteBtn = document.getElementById('quick-mute-btn');
+        const audioTestBtn = document.getElementById('audio-test-btn');
+        const audioModeButtons = document.querySelectorAll('.audio-mode-btn');
+        const audioVolumeSlider = document.getElementById('audio-volume-slider');
+        const audioVolumeValue = document.getElementById('audio-volume-value');
+        const countdownTickToggle = document.getElementById('countdown-tick-toggle');
+        const audioHintText = document.getElementById('audio-hint-text');
+
         // 设置相关元素
         const tightenSlider = document.getElementById('tighten-slider');
         const relaxSlider = document.getElementById('relax-slider');
+        const restSlider = document.getElementById('rest-slider');
         const tightenValue = document.getElementById('tighten-value');
         const relaxValue = document.getElementById('relax-value');
+        const restValue = document.getElementById('rest-value');
         const groupValue = document.getElementById('group-value');
         const decreaseGroupsBtn = document.getElementById('decrease-groups');
         const increaseGroupsBtn = document.getElementById('increase-groups');
         const presetGroupButtons = document.querySelectorAll('.preset-btn');
-        const soundToggle = document.getElementById('sound-toggle');
         const vibrationToggle = document.getElementById('vibration-toggle');
-        
+
         // 统计元素
         const todaySessionsEl = document.getElementById('today-sessions');
         const totalGroupsEl = document.getElementById('total-groups');
         const currentStreakEl = document.getElementById('current-streak');
         const totalSessionsEl = document.getElementById('total-sessions');
-        
+
+        // 本地存储安全读写（严禁使用主题关键字做键名）
+        const STATS_KEY = 'kegelTimerStats';
+        const SETTINGS_KEY = 'kegelTimerSettings';
+        const AUDIO_PREFS_KEY = 'kegelTimerAudio';
+
+        function safeReadJson(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' ? parsed : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function safeWriteJson(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (_) {}
+        }
+
+        function safeVibrate(pattern) {
+            try {
+                if (vibrationToggle.checked && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
+                }
+            } catch (_) {}
+        }
+
+        // 零依赖双模音频引导引擎（Web Audio API 轻提示音 + Web Speech API 中文语音）
+        const AudioCoach = (() => {
+            const VALID_MODES = ['mute', 'tone', 'voice'];
+            let prefs = { mode: 'tone', volume: 0.7, countdownTick: true };
+            let lastNonMuteMode = 'tone';
+            let audioCtx = null;
+            let activeNodes = new Set();
+            let cachedChineseVoice = null;
+            let voicesChecked = false;
+            let hasAnyVoice = false;
+            let voiceDegraded = false;
+            let statusNote = '';
+            let stateListener = null;
+
+            function isSpeechApiAvailable() {
+                return typeof window !== 'undefined'
+                    && 'speechSynthesis' in window
+                    && window.speechSynthesis
+                    && typeof window.speechSynthesis.speak === 'function'
+                    && typeof window.SpeechSynthesisUtterance === 'function';
+            }
+
+            function pickChineseVoice(voices) {
+                if (!Array.isArray(voices) || voices.length === 0) return null;
+                return voices.find((v) => /^zh[-_]CN/i.test(v.lang || ''))
+                    || voices.find((v) => /^zh/i.test(v.lang || ''))
+                    || null;
+            }
+
+            function refreshVoices() {
+                if (!isSpeechApiAvailable() || typeof window.speechSynthesis.getVoices !== 'function') {
+                    cachedChineseVoice = null;
+                    voicesChecked = false;
+                    hasAnyVoice = false;
+                    return null;
+                }
+                try {
+                    const voices = window.speechSynthesis.getVoices();
+                    if (Array.isArray(voices) && voices.length > 0) {
+                        voicesChecked = true;
+                        hasAnyVoice = true;
+                        cachedChineseVoice = pickChineseVoice(voices);
+                        if (cachedChineseVoice) {
+                            voiceDegraded = false;
+                        }
+                    } else {
+                        cachedChineseVoice = null;
+                    }
+                } catch (_) {
+                    cachedChineseVoice = null;
+                }
+                return cachedChineseVoice;
+            }
+
+            function isVoiceUnsupported() {
+                if (!isSpeechApiAvailable()) return true;
+                refreshVoices();
+                return voicesChecked && hasAnyVoice && !cachedChineseVoice;
+            }
+
+            function ensureAudioContext() {
+                if (audioCtx) return audioCtx;
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return null;
+                    audioCtx = new Ctx();
+                } catch (_) {
+                    audioCtx = null;
+                }
+                return audioCtx;
+            }
+
+            function resumeAudioContext(ctx) {
+                if (!ctx) return;
+                try {
+                    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+                        const res = ctx.resume();
+                        if (res && typeof res.catch === 'function') res.catch(() => {});
+                    }
+                } catch (_) {}
+            }
+
+            function notify() {
+                if (typeof stateListener === 'function') {
+                    stateListener(getSnapshot());
+                }
+            }
+
+            function persistPrefs() {
+                safeWriteJson(AUDIO_PREFS_KEY, {
+                    mode: prefs.mode,
+                    volume: prefs.volume,
+                    countdownTick: prefs.countdownTick
+                });
+            }
+
+            function scheduleToneNotes(notes) {
+                if (prefs.mode === 'mute' || prefs.volume <= 0) return false;
+                const ctx = ensureAudioContext();
+                if (!ctx) return false;
+                resumeAudioContext(ctx);
+                const baseTime = (typeof ctx.currentTime === 'number' ? ctx.currentTime : 0) + 0.01;
+                notes.forEach((note) => {
+                    try {
+                        const osc = ctx.createOscillator();
+                        const gainNode = ctx.createGain();
+                        const startAt = baseTime + (note.offset || 0);
+                        const duration = Math.max(0.03, note.duration || 0.12);
+                        const endAt = startAt + duration;
+                        const attack = Math.min(note.attack ?? 0.015, duration * 0.35);
+                        const release = Math.min(note.release ?? 0.035, duration * 0.45);
+                        const peakGain = Math.max(0.0005, (note.gain ?? 0.25) * prefs.volume);
+
+                        osc.type = note.type || 'sine';
+                        if (osc.frequency && typeof osc.frequency.setValueAtTime === 'function') {
+                            osc.frequency.setValueAtTime(note.freq, startAt);
+                        } else if (osc.frequency) {
+                            osc.frequency.value = note.freq;
+                        }
+
+                        if (gainNode.gain && typeof gainNode.gain.setValueAtTime === 'function') {
+                            gainNode.gain.setValueAtTime(0.0001, startAt);
+                            if (typeof gainNode.gain.linearRampToValueAtTime === 'function') {
+                                gainNode.gain.linearRampToValueAtTime(peakGain, startAt + attack);
+                            }
+                            gainNode.gain.setValueAtTime(peakGain, Math.max(startAt + attack, endAt - release));
+                            if (typeof gainNode.gain.exponentialRampToValueAtTime === 'function') {
+                                gainNode.gain.exponentialRampToValueAtTime(0.0001, endAt);
+                            } else if (typeof gainNode.gain.linearRampToValueAtTime === 'function') {
+                                gainNode.gain.linearRampToValueAtTime(0.0001, endAt);
+                            }
+                        }
+
+                        osc.connect(gainNode);
+                        gainNode.connect(ctx.destination);
+
+                        const entry = { osc, gainNode };
+                        activeNodes.add(entry);
+                        osc.onended = () => {
+                            activeNodes.delete(entry);
+                            try { osc.disconnect(); } catch (_) {}
+                            try { gainNode.disconnect(); } catch (_) {}
+                        };
+
+                        osc.start(startAt);
+                        osc.stop(endAt + 0.01);
+                    } catch (_) {}
+                });
+                return true;
+            }
+
+            function playPhaseTone(phase) {
+                if (phase === 'tighten') {
+                    return scheduleToneNotes([
+                        { freq: 523.25, duration: 0.11, offset: 0, type: 'sine', gain: 0.28 },
+                        { freq: 783.99, duration: 0.16, offset: 0.11, type: 'sine', gain: 0.28 }
+                    ]);
+                }
+                if (phase === 'hold') {
+                    return scheduleToneNotes([
+                        { freq: 698.46, duration: 0.16, offset: 0, type: 'sine', gain: 0.22 }
+                    ]);
+                }
+                return scheduleToneNotes([
+                    { freq: 659.25, duration: 0.10, offset: 0, type: 'sine', gain: 0.26 },
+                    { freq: 440.00, duration: 0.18, offset: 0.10, type: 'sine', gain: 0.26 }
+                ]);
+            }
+
+            function playCountdownTone(sec) {
+                return scheduleToneNotes([
+                    {
+                        freq: sec === 1 ? 659.25 : 587.33,
+                        duration: 0.055,
+                        offset: 0,
+                        type: 'sine',
+                        gain: 0.14,
+                        attack: 0.008,
+                        release: 0.02
+                    }
+                ]);
+            }
+
+            function playSetRestTone() {
+                return scheduleToneNotes([
+                    { freq: 392.00, duration: 0.12, offset: 0, type: 'triangle', gain: 0.24 },
+                    { freq: 329.63, duration: 0.16, offset: 0.17, type: 'triangle', gain: 0.24 }
+                ]);
+            }
+
+            function playCompleteTone() {
+                return scheduleToneNotes([
+                    { freq: 523.25, duration: 0.34, offset: 0, type: 'sine', gain: 0.22 },
+                    { freq: 659.25, duration: 0.34, offset: 0.12, type: 'sine', gain: 0.22 },
+                    { freq: 783.99, duration: 0.44, offset: 0.24, type: 'sine', gain: 0.24 }
+                ]);
+            }
+
+            function playTestToneDemo() {
+                return scheduleToneNotes([
+                    { freq: 523.25, duration: 0.10, offset: 0, type: 'sine', gain: 0.28 },
+                    { freq: 783.99, duration: 0.14, offset: 0.10, type: 'sine', gain: 0.28 },
+                    { freq: 659.25, duration: 0.10, offset: 0.38, type: 'sine', gain: 0.25 },
+                    { freq: 440.00, duration: 0.16, offset: 0.48, type: 'sine', gain: 0.25 }
+                ]);
+            }
+
+            function speak(text, fallbackToneFn) {
+                if (prefs.mode === 'mute' || prefs.volume <= 0) return false;
+                if (isVoiceUnsupported()) {
+                    voiceDegraded = true;
+                    notify();
+                    if (typeof fallbackToneFn === 'function') fallbackToneFn();
+                    return false;
+                }
+
+                let fallbackCalled = false;
+                const triggerFallback = () => {
+                    if (fallbackCalled) return;
+                    fallbackCalled = true;
+                    voiceDegraded = true;
+                    notify();
+                    if (typeof fallbackToneFn === 'function') fallbackToneFn();
+                };
+
+                try {
+                    if (typeof window.speechSynthesis.cancel === 'function') {
+                        window.speechSynthesis.cancel();
+                    }
+                    const utterance = new window.SpeechSynthesisUtterance(text);
+                    utterance.lang = 'zh-CN';
+                    if (cachedChineseVoice) utterance.voice = cachedChineseVoice;
+                    utterance.volume = prefs.volume;
+                    utterance.rate = 1.08;
+                    utterance.pitch = 1;
+                    utterance.onerror = (ev) => {
+                        const err = ev && ev.error ? String(ev.error) : '';
+                        if (err === 'canceled' || err === 'interrupted') return;
+                        triggerFallback();
+                    };
+                    window.speechSynthesis.speak(utterance);
+                    return true;
+                } catch (_) {
+                    triggerFallback();
+                    return false;
+                }
+            }
+
+            function stopAll() {
+                activeNodes.forEach((entry) => {
+                    try { entry.osc.onended = null; } catch (_) {}
+                    try {
+                        if (entry.gainNode && entry.gainNode.gain && typeof entry.gainNode.gain.cancelScheduledValues === 'function') {
+                            const now = audioCtx ? audioCtx.currentTime : 0;
+                            entry.gainNode.gain.cancelScheduledValues(now);
+                            entry.gainNode.gain.setValueAtTime(0.0001, now);
+                        }
+                    } catch (_) {}
+                    try { entry.osc.stop(); } catch (_) {}
+                    try { entry.osc.disconnect(); } catch (_) {}
+                    try { entry.gainNode.disconnect(); } catch (_) {}
+                });
+                activeNodes.clear();
+
+                if (isSpeechApiAvailable() && typeof window.speechSynthesis.cancel === 'function') {
+                    try {
+                        window.speechSynthesis.cancel();
+                    } catch (_) {}
+                }
+            }
+
+            function unlock() {
+                refreshVoices();
+                if (prefs.mode === 'mute') return;
+                const ctx = ensureAudioContext();
+                resumeAudioContext(ctx);
+            }
+
+            function init(legacySoundEnabled, onChange) {
+                stateListener = typeof onChange === 'function' ? onChange : null;
+                const saved = safeReadJson(AUDIO_PREFS_KEY);
+                const fallbackMode = legacySoundEnabled === false ? 'mute' : 'tone';
+
+                if (saved) {
+                    const nextMode = VALID_MODES.includes(saved.mode) ? saved.mode : fallbackMode;
+                    const nextVolume = (typeof saved.volume === 'number' && Number.isFinite(saved.volume))
+                        ? Math.min(1, Math.max(0, saved.volume))
+                        : 0.7;
+                    const nextTick = typeof saved.countdownTick === 'boolean' ? saved.countdownTick : true;
+                    prefs = { mode: nextMode, volume: nextVolume, countdownTick: nextTick };
+                } else {
+                    prefs = { mode: fallbackMode, volume: 0.7, countdownTick: true };
+                }
+
+                lastNonMuteMode = prefs.mode === 'mute' ? 'tone' : prefs.mode;
+
+                if (isSpeechApiAvailable() && typeof window.speechSynthesis.addEventListener === 'function') {
+                    try {
+                        window.speechSynthesis.addEventListener('voiceschanged', () => {
+                            const prev = voiceDegraded;
+                            refreshVoices();
+                            if (prefs.mode === 'voice' && isVoiceUnsupported()) {
+                                voiceDegraded = true;
+                            }
+                            if (prev !== voiceDegraded) notify();
+                        });
+                    } catch (_) {}
+                }
+
+                refreshVoices();
+                if (prefs.mode === 'voice' && isVoiceUnsupported()) {
+                    voiceDegraded = true;
+                }
+                notify();
+            }
+
+            function setMode(nextMode) {
+                if (!VALID_MODES.includes(nextMode)) return;
+                statusNote = '';
+                prefs.mode = nextMode;
+                if (nextMode !== 'mute') {
+                    lastNonMuteMode = nextMode;
+                } else {
+                    stopAll();
+                }
+
+                if (nextMode === 'voice') {
+                    voiceDegraded = isVoiceUnsupported();
+                } else {
+                    voiceDegraded = false;
+                }
+
+                persistPrefs();
+                notify();
+            }
+
+            function toggleQuickMute() {
+                if (prefs.mode === 'mute') {
+                    setMode(lastNonMuteMode || 'tone');
+                } else {
+                    setMode('mute');
+                }
+            }
+
+            function setVolume(vol) {
+                if (typeof vol !== 'number' || !Number.isFinite(vol)) return;
+                prefs.volume = Math.min(1, Math.max(0, Math.round(vol * 100) / 100));
+                statusNote = '';
+                persistPrefs();
+                notify();
+            }
+
+            function setCountdownTick(enabled) {
+                prefs.countdownTick = Boolean(enabled);
+                statusNote = '';
+                persistPrefs();
+                notify();
+            }
+
+            function playPhase(phase, meta = {}) {
+                if (prefs.mode === 'mute') return false;
+                if (prefs.mode === 'tone') return playPhaseTone(phase);
+
+                const group = meta.group || 1;
+                const phaseSec = meta.phaseSec || 0;
+                const fromRest = Boolean(meta.fromRest);
+                let text = '开始收缩';
+                if (phase === 'tighten') {
+                    if (fromRest) {
+                        text = `第${group}组开始，收缩`;
+                    } else if (group > 1 && phaseSec >= 4) {
+                        text = `第${group}组，开始收缩`;
+                    } else {
+                        text = '开始收缩';
+                    }
+                } else if (phase === 'hold') {
+                    text = '保持';
+                } else if (phase === 'relax') {
+                    text = '放松';
+                }
+                return speak(text, () => playPhaseTone(phase));
+            }
+
+            function playCountdown(sec) {
+                if (prefs.mode === 'mute' || !prefs.countdownTick) return false;
+                if (prefs.mode === 'tone') return playCountdownTone(sec);
+                return speak(String(sec), () => playCountdownTone(sec));
+            }
+
+            function playSetRest(setInfo = {}) {
+                if (prefs.mode === 'mute') return false;
+                if (prefs.mode === 'tone') return playSetRestTone();
+                const restSec = setInfo.restTime || 0;
+                const completedGroup = setInfo.completedGroup || 0;
+                const text = restSec >= 4 && completedGroup > 0
+                    ? `第${completedGroup}组完成，组间休息`
+                    : '组间休息';
+                return speak(text, playSetRestTone);
+            }
+
+            function playComplete() {
+                if (prefs.mode === 'mute') return false;
+                if (prefs.mode === 'tone') return playCompleteTone();
+                return speak('训练完成', playCompleteTone);
+            }
+
+            function playTest() {
+                unlock();
+                if (prefs.mode === 'mute') {
+                    statusNote = '当前为静音状态，请先选择轻提示音或语音播报';
+                    notify();
+                    return { played: false, reason: 'muted' };
+                }
+                statusNote = '';
+                if (prefs.mode === 'tone') {
+                    const ok = playTestToneDemo();
+                    notify();
+                    return { played: ok, engine: 'tone' };
+                }
+                const spoke = speak('语音播报已开启，开始收缩，放松', playTestToneDemo);
+                notify();
+                return { played: true, engine: spoke ? 'voice' : 'tone', degraded: !spoke };
+            }
+
+            function getSnapshot() {
+                return {
+                    mode: prefs.mode,
+                    volume: prefs.volume,
+                    countdownTick: prefs.countdownTick,
+                    degraded: voiceDegraded,
+                    statusNote
+                };
+            }
+
+            return {
+                init,
+                unlock,
+                setMode,
+                toggleQuickMute,
+                setVolume,
+                setCountdownTick,
+                playPhase,
+                playCountdown,
+                playSetRest,
+                playComplete,
+                playTest,
+                stopAll,
+                getPrefs: getSnapshot,
+                isVoiceAvailable: () => !isVoiceUnsupported(),
+                isDegraded: () => voiceDegraded
+            };
+        })();
+        window.AudioCoach = AudioCoach;
+
+        // 移动端防息屏管理器（Wake Lock API，不支持或被拒绝时静默降级）
+        const WakeLockManager = (() => {
+            let sentinel = null;
+            let pending = null;
+
+            function isSupported() {
+                return typeof navigator !== 'undefined'
+                    && 'wakeLock' in navigator
+                    && navigator.wakeLock
+                    && typeof navigator.wakeLock.request === 'function';
+            }
+
+            async function acquire() {
+                if (!isSupported()) return false;
+                if (sentinel && !sentinel.released) return true;
+                if (pending) return pending;
+
+                pending = (async () => {
+                    try {
+                        const s = await navigator.wakeLock.request('screen');
+                        sentinel = s;
+                        if (s && typeof s.addEventListener === 'function') {
+                            try {
+                                s.addEventListener('release', () => {
+                                    if (sentinel === s) sentinel = null;
+                                });
+                            } catch (_) {}
+                        }
+                        return true;
+                    } catch (_) {
+                        sentinel = null;
+                        return false;
+                    } finally {
+                        pending = null;
+                    }
+                })();
+                return pending;
+            }
+
+            async function release() {
+                const current = sentinel;
+                sentinel = null;
+                if (current && typeof current.release === 'function') {
+                    try {
+                        await current.release();
+                    } catch (_) {}
+                }
+            }
+
+            return {
+                isSupported,
+                acquire,
+                release,
+                isActive: () => Boolean(sentinel && !sentinel.released)
+            };
+        })();
+        window.WakeLockManager = WakeLockManager;
+
         // 计时器变量
         let timer = null;
+        let finishResetTimer = null;
         let isRunning = false;
         let isPaused = false;
-        
+        let isCompleted = false;
+
         // 组数变量
         let totalGroups = 10; // 总组数
         let currentGroup = 0; // 当前组数
-        
+
         // 阶段变量
         let tightenTime = 3; // 缩紧时间（秒）
         let relaxTime = 2;   // 放松时间（秒）
-        let currentPhase = 'tighten'; // 当前阶段：'tighten' 或 'relax'
-        let phaseTimeLeft = tightenTime; // 当前阶段剩余时间
-        
+        let restTime = 0;    // 组间休息时间（秒，0 表示跳过）
+        let currentPhase = 'tighten'; // 'tighten' | 'relax' | 'rest'
+        let phaseDurationSec = tightenTime;
+        let phaseRemainingMs = tightenTime * 1000;
+        let phaseTimeLeft = tightenTime; // 当前阶段剩余整秒（UI 展示）
+        let lastTickAt = 0;
+        let lastCountdownSec = null;
+
         // 统计变量
         let stats = {
             todaySessions: 0,
@@ -853,17 +1718,62 @@
             totalSessions: 0,
             lastTrainingDate: null
         };
-        
-        // 从本地存储加载统计数据
+
+        function formatRestLabel(sec) {
+            return sec > 0 ? `${sec} 秒` : '0 秒（跳过）';
+        }
+
+        function syncAudioUI(snapshot) {
+            const state = snapshot || AudioCoach.getPrefs();
+            const pct = Math.round(state.volume * 100);
+
+            audioModeButtons.forEach((btn) => {
+                const active = btn.dataset.audioMode === state.mode;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+
+            audioVolumeSlider.value = String(pct);
+            audioVolumeValue.textContent = `${pct}%`;
+            countdownTickToggle.checked = state.countdownTick;
+
+            const isMuted = state.mode === 'mute';
+            quickMuteBtn.classList.toggle('is-muted', isMuted);
+            quickMuteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+            quickMuteBtn.innerHTML = isMuted
+                ? '<i class="fas fa-volume-up" aria-hidden="true"></i><span>恢复声音</span>'
+                : '<i class="fas fa-volume-mute" aria-hidden="true"></i><span>静音</span>';
+
+            if (state.mode === 'mute') {
+                audioStatusChip.innerHTML = '<i class="fas fa-volume-mute" aria-hidden="true"></i><span id="audio-status-label">已静音</span>';
+            } else if (state.mode === 'voice') {
+                const labelText = state.degraded ? '语音降级提示音' : '语音播报';
+                audioStatusChip.innerHTML = `<i class="fas fa-comment-dots" aria-hidden="true"></i><span id="audio-status-label">${labelText}</span>`;
+            } else {
+                audioStatusChip.innerHTML = '<i class="fas fa-bell" aria-hidden="true"></i><span id="audio-status-label">轻提示音</span>';
+            }
+
+            if (state.statusNote) {
+                audioHintText.textContent = state.statusNote;
+            } else if (state.mode === 'mute') {
+                audioHintText.textContent = '已静音：仅保留视觉与震动提示，可随时点击右上角恢复声音';
+            } else if (state.mode === 'voice') {
+                audioHintText.textContent = state.degraded
+                    ? '当前浏览器不支持中文语音，已自动降级为轻提示音（零报错）'
+                    : '语音播报已就绪：戴上耳机即可闭眼跟练，切换与暂停会立即清空播报队列';
+            } else {
+                audioHintText.textContent = '戴上耳机即可闭眼跟练 · 缩紧上扬音、放松下行音、最后3秒轻嘀';
+            }
+        }
+
+        // 从本地存储加载统计与设置
         function loadStats() {
-            const savedStats = localStorage.getItem('kegelTimerStats');
+            const savedStats = safeReadJson(STATS_KEY);
             if (savedStats) {
-                stats = JSON.parse(savedStats);
-                
-                // 检查是否是新的一天
+                stats = { ...stats, ...savedStats };
+
                 const today = new Date().toDateString();
                 if (stats.lastTrainingDate !== today) {
-                    // 如果昨天训练了，连续天数增加，否则重置为0
                     const yesterday = new Date();
                     yesterday.setDate(yesterday.getDate() - 1);
                     if (stats.lastTrainingDate === yesterday.toDateString()) {
@@ -873,51 +1783,63 @@
                     }
                     stats.todaySessions = 0;
                 }
-                
+
                 updateStatsDisplay();
             }
-            
-            // 加载设置
-            const savedSettings = localStorage.getItem('kegelTimerSettings');
+
+            const savedSettings = safeReadJson(SETTINGS_KEY);
+            let legacySoundEnabled = true;
             if (savedSettings) {
-                const settings = JSON.parse(savedSettings);
-                tightenTime = settings.tightenTime || 3;
-                relaxTime = settings.relaxTime || 2;
-                totalGroups = settings.totalGroups || 10;
+                tightenTime = Math.min(10, Math.max(1, parseInt(savedSettings.tightenTime, 10) || 3));
+                relaxTime = Math.min(10, Math.max(1, parseInt(savedSettings.relaxTime, 10) || 2));
+                const rawRest = parseInt(savedSettings.restTime, 10);
+                restTime = Number.isFinite(rawRest) ? Math.min(15, Math.max(0, rawRest)) : 0;
+                totalGroups = Math.min(50, Math.max(1, parseInt(savedSettings.totalGroups, 10) || 10));
+                legacySoundEnabled = savedSettings.soundEnabled !== false;
+
                 tightenSlider.value = tightenTime;
                 relaxSlider.value = relaxTime;
+                restSlider.value = restTime;
                 tightenValue.textContent = tightenTime;
                 relaxValue.textContent = relaxTime;
+                restValue.textContent = formatRestLabel(restTime);
                 groupValue.textContent = totalGroups;
-                soundToggle.checked = settings.soundEnabled !== false;
-                vibrationToggle.checked = settings.vibrationEnabled !== false;
-                
-                // 更新预设按钮状态
-                updatePresetButtons();
-                updateDisplay();
-                updateProgressBar();
+                vibrationToggle.checked = savedSettings.vibrationEnabled !== false;
             }
+
+            phaseDurationSec = tightenTime;
+            phaseRemainingMs = tightenTime * 1000;
+            phaseTimeLeft = tightenTime;
+
+            AudioCoach.init(legacySoundEnabled, (snapshot) => {
+                syncAudioUI(snapshot);
+            });
+
+            updatePresetButtons();
+            updateDisplay();
+            updateProgressBar();
         }
-        
+
         // 保存统计数据到本地存储
         function saveStats() {
             stats.lastTrainingDate = new Date().toDateString();
-            localStorage.setItem('kegelTimerStats', JSON.stringify(stats));
+            safeWriteJson(STATS_KEY, stats);
             updateStatsDisplay();
         }
-        
-        // 保存设置到本地存储
+
+        // 保存设置到本地存储（保留 soundEnabled 兼容字段）
         function saveSettings() {
-            const settings = {
+            const audioPrefs = AudioCoach.getPrefs();
+            safeWriteJson(SETTINGS_KEY, {
                 tightenTime,
                 relaxTime,
+                restTime,
                 totalGroups,
-                soundEnabled: soundToggle.checked,
+                soundEnabled: audioPrefs.mode !== 'mute',
                 vibrationEnabled: vibrationToggle.checked
-            };
-            localStorage.setItem('kegelTimerSettings', JSON.stringify(settings));
+            });
         }
-        
+
         // 更新统计显示
         function updateStatsDisplay() {
             todaySessionsEl.textContent = stats.todaySessions;
@@ -925,188 +1847,300 @@
             currentStreakEl.textContent = stats.currentStreak;
             totalSessionsEl.textContent = stats.totalSessions;
         }
-        
+
         // 更新显示
         function updateDisplay() {
             groupDisplay.textContent = `${currentGroup}/${totalGroups}`;
             phaseTimer.textContent = phaseTimeLeft;
-            
-            // 更新阶段显示
+
             if (currentPhase === 'tighten') {
                 phaseDisplay.textContent = '缩紧';
                 phaseDisplay.className = 'phase-display phase-tighten';
                 actionCircle.className = 'action-circle tighten-animation';
-            } else {
+            } else if (currentPhase === 'relax') {
                 phaseDisplay.textContent = '放松';
                 phaseDisplay.className = 'phase-display phase-relax';
                 actionCircle.className = 'action-circle relax-animation';
+            } else {
+                phaseDisplay.textContent = '组间休息';
+                phaseDisplay.className = 'phase-display phase-rest';
+                actionCircle.className = 'action-circle rest-animation';
             }
         }
-        
+
         // 更新进度条
         function updateProgressBar() {
-            const progress = currentGroup / totalGroups * 100;
+            const progress = (currentGroup / totalGroups) * 100;
             progressBar.style.width = `${progress}%`;
         }
-        
+
         // 更新预设按钮状态
         function updatePresetButtons() {
             presetGroupButtons.forEach(btn => {
-                if (parseInt(btn.dataset.groups) === totalGroups) {
+                if (parseInt(btn.dataset.groups, 10) === totalGroups) {
                     btn.classList.add('active');
                 } else {
                     btn.classList.remove('active');
                 }
             });
         }
-        
+
+        // 基于经过毫秒数推进阶段（支持切后台时间跃迁校正）
+        function advanceByMs(elapsedMs) {
+            let remaining = Math.max(0, elapsedMs);
+            let transitioned = false;
+            let completed = false;
+            let landedPhase = currentPhase;
+            let landedFromRest = false;
+
+            while (remaining > 0 && !completed) {
+                if (remaining < phaseRemainingMs) {
+                    phaseRemainingMs -= remaining;
+                    remaining = 0;
+                } else {
+                    remaining -= phaseRemainingMs;
+                    transitioned = true;
+                    if (currentPhase === 'tighten') {
+                        currentPhase = 'relax';
+                        phaseDurationSec = relaxTime;
+                        phaseRemainingMs = relaxTime * 1000;
+                        landedFromRest = false;
+                    } else if (currentPhase === 'relax') {
+                        if (restTime > 0 && currentGroup < totalGroups) {
+                            currentPhase = 'rest';
+                            phaseDurationSec = restTime;
+                            phaseRemainingMs = restTime * 1000;
+                            landedFromRest = false;
+                        } else {
+                            currentGroup++;
+                            if (!isCompleted && currentGroup > totalGroups) {
+                                completed = true;
+                                phaseRemainingMs = 0;
+                            } else {
+                                currentPhase = 'tighten';
+                                phaseDurationSec = tightenTime;
+                                phaseRemainingMs = tightenTime * 1000;
+                                landedFromRest = false;
+                            }
+                        }
+                    } else if (currentPhase === 'rest') {
+                        currentGroup++;
+                        if (!isCompleted && currentGroup > totalGroups) {
+                            completed = true;
+                            phaseRemainingMs = 0;
+                        } else {
+                            currentPhase = 'tighten';
+                            phaseDurationSec = tightenTime;
+                            phaseRemainingMs = tightenTime * 1000;
+                            landedFromRest = true;
+                        }
+                    }
+                    landedPhase = currentPhase;
+                }
+            }
+
+            phaseTimeLeft = completed ? 0 : Math.max(1, Math.ceil(phaseRemainingMs / 1000));
+            return { transitioned, completed, landedPhase, landedFromRest };
+        }
+
+        function onTick() {
+            if (!isRunning) return;
+            const now = Date.now();
+            const rawDelta = Math.max(0, now - lastTickAt);
+            lastTickAt = now;
+            if (rawDelta === 0) return;
+
+            const isCatchUpJump = rawDelta >= 1500;
+            const res = advanceByMs(rawDelta);
+
+            if (res.completed) {
+                finishTraining();
+                return;
+            }
+
+            if (res.transitioned) {
+                lastCountdownSec = isCatchUpJump ? phaseTimeLeft : null;
+                updateDisplay();
+                updateProgressBar();
+
+                if (res.landedPhase === 'rest') {
+                    AudioCoach.playSetRest({
+                        completedGroup: currentGroup,
+                        totalGroups,
+                        restTime
+                    });
+                } else {
+                    AudioCoach.playPhase(res.landedPhase, {
+                        group: currentGroup,
+                        phaseSec: phaseDurationSec,
+                        fromRest: res.landedFromRest
+                    });
+                }
+                safeVibrate(100);
+                return;
+            }
+
+            updateDisplay();
+
+            if (isCatchUpJump) {
+                lastCountdownSec = phaseTimeLeft;
+                return;
+            }
+
+            if (phaseTimeLeft >= 1 && phaseTimeLeft <= 3 && phaseTimeLeft < phaseDurationSec && phaseTimeLeft !== lastCountdownSec) {
+                lastCountdownSec = phaseTimeLeft;
+                AudioCoach.playCountdown(phaseTimeLeft);
+            }
+        }
+
         // 开始计时器
         function startTimer() {
             if (isRunning) return;
-            
+
+            if (finishResetTimer !== null) {
+                clearTimeout(finishResetTimer);
+                finishResetTimer = null;
+            }
+
+            AudioCoach.unlock();
+
             isRunning = true;
             isPaused = false;
             startBtn.disabled = true;
             pauseBtn.disabled = false;
             resetBtn.disabled = false;
-            
-            // 如果是第一次开始，初始化
-            if (currentGroup === 0) {
+            actionCircle.style.animation = '';
+            actionCircle.style.backgroundColor = '';
+
+            const isFreshStart = currentGroup === 0 || currentGroup > totalGroups || isCompleted;
+            isCompleted = false;
+            if (isFreshStart) {
                 currentGroup = 1;
                 currentPhase = 'tighten';
+                phaseDurationSec = tightenTime;
+                phaseRemainingMs = tightenTime * 1000;
                 phaseTimeLeft = tightenTime;
+                lastCountdownSec = null;
+                updateDisplay();
+                updateProgressBar();
+                AudioCoach.playPhase('tighten', {
+                    group: currentGroup,
+                    phaseSec: tightenTime,
+                    fromRest: false
+                });
+            } else {
                 updateDisplay();
                 updateProgressBar();
             }
-            
-            // 更新按钮文本
+
+            lastTickAt = Date.now();
+            WakeLockManager.acquire();
+
             startBtn.innerHTML = '<i class="fas fa-play"></i> 训练中...';
             startBtn.classList.add('pulse');
-            
-            timer = setInterval(() => {
-                phaseTimeLeft--;
-                
-                updateDisplay();
-                
-                // 阶段时间结束，切换到下一个阶段
-                if (phaseTimeLeft <= 0) {
-                    // 切换阶段
-                    if (currentPhase === 'tighten') {
-                        currentPhase = 'relax';
-                        phaseTimeLeft = relaxTime;
-                    } else {
-                        // 完成一组，进入下一组
-                        currentGroup++;
-                        currentPhase = 'tighten';
-                        phaseTimeLeft = tightenTime;
-                        
-                        // 如果完成了所有组数
-                        if (currentGroup > totalGroups) {
-                            finishTraining();
-                            return;
-                        }
-                        
-                        updateProgressBar();
-                    }
-                    
-                    // 播放提示音和震动
-                    if (soundToggle.checked) {
-                        beepSound.currentTime = 0;
-                        beepSound.play();
-                    }
-                    
-                    if (vibrationToggle.checked && 'vibrate' in navigator) {
-                        navigator.vibrate(100);
-                    }
-                    
-                    updateDisplay();
-                }
-            }, 1000);
+
+            clearInterval(timer);
+            timer = setInterval(onTick, 100);
         }
-        
+
         // 暂停计时器
         function pauseTimer() {
             if (!isRunning) return;
-            
+
             clearInterval(timer);
+            timer = null;
             isRunning = false;
             isPaused = true;
+            isCompleted = false;
+
+            AudioCoach.stopAll();
+            WakeLockManager.release();
+
             startBtn.disabled = false;
             pauseBtn.disabled = true;
-            
-            // 更新按钮文本
+
             startBtn.innerHTML = '<i class="fas fa-play"></i> 继续训练';
             startBtn.classList.remove('pulse');
         }
-        
+
         // 重置计时器
         function resetTimer() {
             clearInterval(timer);
+            timer = null;
+            if (finishResetTimer !== null) {
+                clearTimeout(finishResetTimer);
+                finishResetTimer = null;
+            }
             isRunning = false;
             isPaused = false;
-            
-            // 重置组数和阶段
+            isCompleted = false;
+
+            AudioCoach.stopAll();
+            WakeLockManager.release();
+
             currentGroup = 0;
             currentPhase = 'tighten';
+            phaseDurationSec = tightenTime;
+            phaseRemainingMs = tightenTime * 1000;
             phaseTimeLeft = tightenTime;
-            
+            lastCountdownSec = null;
+            actionCircle.style.animation = '';
+            actionCircle.style.backgroundColor = '';
+
             updateDisplay();
             updateProgressBar();
-            
+
             startBtn.disabled = false;
             pauseBtn.disabled = true;
             resetBtn.disabled = true;
-            
-            // 更新按钮文本
+
             startBtn.innerHTML = '<i class="fas fa-play"></i> 开始训练';
             startBtn.classList.remove('pulse');
         }
-        
+
         // 完成训练
         function finishTraining() {
             clearInterval(timer);
+            timer = null;
             isRunning = false;
-            
-            // 播放完成提示音
-            if (soundToggle.checked) {
-                beepSound.currentTime = 0;
-                beepSound.play();
-            }
-            
-            if (vibrationToggle.checked && 'vibrate' in navigator) {
-                navigator.vibrate([100, 100, 100]);
-            }
-            
-            // 更新统计数据
+            isPaused = false;
+            isCompleted = true;
+
+            WakeLockManager.release();
+            AudioCoach.playComplete();
+            safeVibrate([100, 100, 100]);
+
             stats.todaySessions++;
             stats.totalSessions++;
             stats.totalGroups += totalGroups;
-            
-            // 保存统计数据
             saveStats();
-            
-            // 显示完成消息
+
             groupDisplay.innerHTML = `<span style="color:var(--gold); font-size:2.8rem;">完成!</span>`;
             phaseDisplay.textContent = '训练完成';
             phaseDisplay.className = 'phase-display phase-tighten';
             phaseTimer.textContent = '✓';
             actionCircle.style.animation = 'none';
             actionCircle.style.backgroundColor = 'var(--gold-fill)';
-            
-            // 重置按钮状态
+
             startBtn.disabled = false;
             pauseBtn.disabled = true;
             resetBtn.disabled = false;
-            
-            // 更新按钮文本
+
             startBtn.innerHTML = '<i class="fas fa-redo"></i> 重新开始';
             startBtn.classList.remove('pulse');
-            
-            // 3秒后重置显示
-            setTimeout(() => {
+
+            if (finishResetTimer !== null) {
+                clearTimeout(finishResetTimer);
+            }
+            finishResetTimer = setTimeout(() => {
+                finishResetTimer = null;
+                isCompleted = false;
                 currentGroup = 0;
                 currentPhase = 'tighten';
+                phaseDurationSec = tightenTime;
+                phaseRemainingMs = tightenTime * 1000;
                 phaseTimeLeft = tightenTime;
+                lastCountdownSec = null;
                 updateDisplay();
                 updateProgressBar();
                 startBtn.innerHTML = '<i class="fas fa-play"></i> 开始训练';
@@ -1114,7 +2148,7 @@
                 actionCircle.style.backgroundColor = '';
             }, 3000);
         }
-        
+
         // 事件监听器
         startBtn.addEventListener('click', () => {
             if (!isRunning && !isPaused) {
@@ -1122,58 +2156,111 @@
             } else if (isPaused) {
                 startTimer();
             } else {
-                // 如果正在运行，点击将重新开始
                 resetTimer();
                 startTimer();
             }
         });
-        
+
         pauseBtn.addEventListener('click', pauseTimer);
         resetBtn.addEventListener('click', resetTimer);
-        
+
+        // 耳机盲练声音交互
+        audioModeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                AudioCoach.setMode(btn.dataset.audioMode);
+                AudioCoach.unlock();
+                saveSettings();
+            });
+        });
+
+        quickMuteBtn.addEventListener('click', () => {
+            AudioCoach.toggleQuickMute();
+            AudioCoach.unlock();
+            saveSettings();
+        });
+
+        audioTestBtn.addEventListener('click', () => {
+            AudioCoach.playTest();
+        });
+
+        audioVolumeSlider.addEventListener('pointerdown', () => AudioCoach.unlock());
+        audioVolumeSlider.addEventListener('input', function() {
+            AudioCoach.unlock();
+            AudioCoach.setVolume(parseInt(this.value, 10) / 100);
+            saveSettings();
+        });
+
+        countdownTickToggle.addEventListener('change', function() {
+            AudioCoach.unlock();
+            AudioCoach.setCountdownTick(this.checked);
+            saveSettings();
+        });
+
         // 缩紧时间滑块
         tightenSlider.addEventListener('input', function() {
-            tightenTime = parseInt(this.value);
+            tightenTime = parseInt(this.value, 10);
             tightenValue.textContent = tightenTime;
-            
-            if (!isRunning && currentPhase === 'tighten') {
+
+            if (!isRunning && !isCompleted && currentPhase === 'tighten') {
+                phaseDurationSec = tightenTime;
+                phaseRemainingMs = tightenTime * 1000;
                 phaseTimeLeft = tightenTime;
+                lastCountdownSec = null;
                 updateDisplay();
             }
-            
+
             saveSettings();
         });
-        
+
         // 放松时间滑块
         relaxSlider.addEventListener('input', function() {
-            relaxTime = parseInt(this.value);
+            relaxTime = parseInt(this.value, 10);
             relaxValue.textContent = relaxTime;
-            
-            if (!isRunning && currentPhase === 'relax') {
+
+            if (!isRunning && !isCompleted && currentPhase === 'relax') {
+                phaseDurationSec = relaxTime;
+                phaseRemainingMs = relaxTime * 1000;
                 phaseTimeLeft = relaxTime;
+                lastCountdownSec = null;
                 updateDisplay();
             }
-            
+
             saveSettings();
         });
-        
+
+        // 组间休息时间滑块
+        restSlider.addEventListener('input', function() {
+            restTime = parseInt(this.value, 10);
+            restValue.textContent = formatRestLabel(restTime);
+
+            if (!isRunning && !isCompleted && currentPhase === 'rest') {
+                phaseDurationSec = restTime;
+                phaseRemainingMs = restTime * 1000;
+                phaseTimeLeft = restTime;
+                lastCountdownSec = null;
+                updateDisplay();
+            }
+
+            saveSettings();
+        });
+
         // 组数控制
         decreaseGroupsBtn.addEventListener('click', function() {
             if (totalGroups > 1) {
                 totalGroups--;
                 groupValue.textContent = totalGroups;
                 updatePresetButtons();
-                
-                if (currentGroup > totalGroups) {
+
+                if (!isCompleted && currentGroup > totalGroups) {
                     currentGroup = totalGroups;
                     updateDisplay();
                     updateProgressBar();
                 }
-                
+
                 saveSettings();
             }
         });
-        
+
         increaseGroupsBtn.addEventListener('click', function() {
             if (totalGroups < 50) {
                 totalGroups++;
@@ -1182,7 +2269,7 @@
                 saveSettings();
             }
         });
-        
+
         // 预设组数按钮
         presetGroupButtons.forEach(btn => {
             btn.addEventListener('click', function() {
@@ -1190,8 +2277,8 @@
                     alert('请先停止当前训练后再更改组数');
                     return;
                 }
-                
-                totalGroups = parseInt(this.dataset.groups);
+
+                totalGroups = parseInt(this.dataset.groups, 10);
                 groupValue.textContent = totalGroups;
                 updatePresetButtons();
                 updateDisplay();
@@ -1199,16 +2286,27 @@
                 saveSettings();
             });
         });
-        
-        // 声音和震动开关
-        soundToggle.addEventListener('change', saveSettings);
+
+        // 震动开关
         vibrationToggle.addEventListener('change', saveSettings);
-        
+
+        // 切回前台校正时间漂移并续签防息屏；离页释放
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && isRunning) {
+                onTick();
+                if (isRunning) {
+                    WakeLockManager.acquire();
+                }
+            }
+        });
+        window.addEventListener('pagehide', () => {
+            AudioCoach.stopAll();
+            WakeLockManager.release();
+        });
+
         // 初始化
         loadStats();
-        updateDisplay();
-        updateProgressBar();
-        
+
         // 添加页面离开前的确认
         window.addEventListener('beforeunload', (e) => {
             if (isRunning) {
