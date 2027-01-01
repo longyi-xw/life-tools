@@ -1,8 +1,8 @@
-/* 由 scripts/update_etf_data.py 自动生成，请勿手动编辑 | generated_at: 2027-01-01T04:45:01+08:00 */
+/* 由 scripts/update_etf_data.py 自动生成，请勿手动编辑 | generated_at: 2027-01-02T05:04:07+08:00 */
 window.__ETF_LATEST_DATA__ = {
   "schema_version": 1,
   "update_date": "2026-12-31",
-  "generated_at": "2027-01-01T04:45:01+08:00",
+  "generated_at": "2027-01-02T05:04:07+08:00",
   "data_source": "akshare",
   "data_notes": "AKShare 抓取东方财富 / 乐咕乐股 / 中证指数等公开数据，部分失败字段沿用上一版",
   "risk_free_rate": 1.5,
@@ -39,7 +39,7 @@ window.__ETF_LATEST_DATA__ = {
       "t_plus": "T+1",
       "otc_code": "460300 / 006131",
       "scale_yi": 1068.79,
-      "daily_vol_yi": 73.03,
+      "daily_vol_yi": 73.06,
       "mgmt_fee": 0.15,
       "custody_fee": 0.05,
       "total_fee": 0.2,
